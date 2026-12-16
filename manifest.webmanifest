@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Bizitza GT — Guia Terapêutica",
+  "short_name": "Bizitza GT",
+  "description": "Aplicação local de organização terapêutica da Bizitza Núcleo do Ser.",
+  "lang": "pt-PT",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f0e8",
+  "theme_color": "#f5f0e8",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

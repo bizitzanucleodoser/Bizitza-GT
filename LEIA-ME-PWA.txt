@@ -1,0 +1,39 @@
+BIZITZA GT — GUIA TERAPÊUTICA
+PACOTE PWA DE INSTALAÇÃO — VERSÃO 1.7.1
+
+O QUE ESTE PACOTE ACRESCENTA
+- Manifesto PWA e ícones Bizitza GT para instalação em Windows e Android.
+- Service worker para guardar em cache apenas os ficheiros públicos da aplicação.
+- Abertura em janela autónoma (standalone) quando instalada.
+- Identificação da versão 1.7 no rodapé.
+
+PRIVACIDADE E ARMAZENAMENTO
+- Os ficheiros do service worker guardam apenas o código, estilos, logótipo, ícones e manifesto da aplicação.
+- Não guardam fichas, sessões, agenda, palavras-passe nem cópias de segurança.
+- Os arquivos continuam na IndexedDB local do navegador/dispositivo, encriptados pela aplicação.
+- Cada dispositivo mantém o seu próprio arquivo; não existe sincronização automática.
+- O alojamento HTTPS serve os ficheiros da aplicação. O código da aplicação é público no alojamento, mas os arquivos clínicos não são enviados para lá pelo funcionamento normal.
+
+PUBLICAÇÃO
+1. Publicar o conteúdo desta pasta num repositório GitHub Pages sob HTTPS.
+2. Não alterar os nomes relativos dos ficheiros nem mover apenas parte da pasta.
+3. Abrir o endereço HTTPS publicado num navegador compatível.
+4. A primeira abertura necessita de Internet para descarregar a aplicação e o cache offline.
+5. Só depois de confirmar que a aplicação abriu e o cache terminou, testar a instalação.
+
+INSTALAR
+Windows (Chrome ou Edge): abrir o endereço HTTPS e usar o ícone Instalar na barra de endereço ou o menu de aplicações.
+Android (Chrome): abrir o endereço HTTPS, menu ⋮, opção Instalar aplicação ou Adicionar ao ecrã inicial. O texto exato pode variar conforme o dispositivo.
+
+IMPORTANTE ANTES DA PUBLICAÇÃO
+- Este pacote é uma preparação técnica PWA, não uma certificação de segurança nem de conformidade RGPD.
+- Continuar apenas com dados fictícios até revisão de segurança e privacidade.
+- Fazer e verificar cópias de segurança encriptadas antes de qualquer migração ou instalação noutro dispositivo.
+- Não limpar dados do navegador, não desinstalar a aplicação de um dispositivo que contenha arquivos sem exportar e verificar primeiro as cópias.
+- Não publicar cópias de segurança, dados de clientes, palavras-passe ou ficheiros de arquivo no GitHub.
+
+BASE TÉCNICA PRESERVADA
+- IndexedDB: bizitza_gt_local_v1_1
+- Store: vaults
+- IDs: t1, t2, t3
+- Código de dados e encriptação mantidos a partir da v1.7 recebida.

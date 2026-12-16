@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e8">
+  <meta name="description" content="Bizitza GT — Guia Terapêutica. Aplicação local para organização terapêutica.">
+  <meta name="application-name" content="Bizitza GT">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <title>Bizitza GT — Guia Terapêutica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/logo-bizitza.webp" alt="Logótipo Bizitza Núcleo do Ser">
+      <span class="brand-subtitle">Guia Terapêutica</span>
+    </div>
+    <div id="topStatus" class="top-status">Arquivo local e privado</div>
+  </header>
+
+  <main>
+    <section id="welcome" class="panel welcome">
+      <p class="eyebrow">BIZITZA NÚCLEO DO SER</p>
+      <h1>Guia Terapêutica</h1>
+      <p class="intro">Um espaço reservado para acompanhar, registar e consultar o percurso de cada cliente.</p>
+      <div class="notice">
+        <strong>Antes de começar</strong>
+        <p>Esta versão guarda os arquivos neste navegador e neste dispositivo, protegidos por palavra-passe e encriptação. Não existe sincronização automática entre dispositivos.</p>
+      </div>
+      <div id="setupArea" hidden>
+        <h2>Configuração inicial</h2>
+        <p class="muted">Cria uma palavra-passe individual para cada terapeuta. Usa palavras-passe fortes e diferentes.</p>
+        <form id="setupForm" class="stack">
+          <div id="setupFields"></div>
+          <button class="primary" type="submit">Criar os três acessos</button>
+        </form>
+      </div>
+      <div class="backup-login">
+        <h2>Recuperar arquivo</h2>
+        <p class="muted">Também podes restaurar uma cópia encriptada neste navegador, mesmo antes de criar acessos. A palavra-passe da cópia será necessária para a validar.</p>
+        <label for="backupFile">Selecionar cópia de segurança (.bizitzagt)</label>
+        <input id="backupFile" type="file" accept=".bizitzagt,application/json">
+        <button id="restoreBtn" class="secondary" type="button">Verificar e restaurar cópia</button>
+      </div>
+      <div id="loginArea" hidden>
+        <h2>Entrar no arquivo</h2>
+        <form id="loginForm" class="stack">
+          <label>Terapeuta
+            <select id="therapistSelect" required></select>
+          </label>
+          <label>Palavra-passe
+            <input id="loginPassword" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="primary" type="submit">Entrar</button>
+          <p id="loginError" class="error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="appArea" hidden>
+      <div class="app-heading">
+        <div><p class="eyebrow">ARQUIVO PRIVADO</p><h1 id="therapistHeading">Bem-vindo</h1></div>
+        <div class="actions">
+          <button id="backupBtn" class="secondary" type="button">Exportar cópia encriptada</button>
+          <button id="logoutBtn" class="ghost" type="button">Terminar sessão</button>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="dashboard" type="button">Painel diário</button>
+        <button class="tab" data-tab="agenda" type="button">Agenda</button>
+        <button class="tab" data-tab="clients" type="button">Clientes</button>
+        <button class="tab" data-tab="new" type="button">Novo cliente</button>
+        <button class="tab" data-tab="recovery" type="button">Recuperação</button>
+        <button class="tab" data-tab="history" type="button">Histórico</button>
+      </nav>
+
+      <section id="tab-dashboard" class="tab-panel">
+        <div class="section-head"><div><h2>Painel diário</h2><p class="muted">Resumo privado da atividade deste terapeuta.</p></div><button id="dashboardRefresh" class="secondary" type="button">Atualizar</button></div>
+        <div class="dashboard-stats" id="dashboardStats"></div>
+        <h3 class="subheading">Agendamentos de hoje — todos os estados</h3><p class="muted dashboard-help">Os estados dos agendamentos são independentes do registo de sessões terapêuticas.</p><div id="todayAppointments" class="session-list"></div>
+        <h3 class="subheading">Próximos agendamentos</h3><div id="upcomingAppointments" class="session-list"></div>
+        <h3 class="subheading">Clientes recentes</h3><div id="recentClients" class="client-list"></div>
+      </section>
+      <section id="tab-agenda" class="tab-panel" hidden>
+        <div class="section-head"><div><h2>Agenda</h2><p class="muted">Compromissos futuros separados do historial terapêutico.</p></div><button id="newAppointmentBtn" class="primary" type="button">＋ Novo agendamento</button></div>
+        <form id="appointmentForm" class="stack appointment-form" hidden>
+          <h3 id="appointmentFormTitle">Novo agendamento</h3><div id="appointmentFields" class="form-grid"></div>
+          <div class="form-actions"><button class="primary" type="submit">Guardar agendamento</button><button id="cancelAppointment" class="ghost" type="button">Cancelar</button></div>
+        </form>
+        <div class="agenda-filters"><label>Mostrar período<select id="agendaPeriod"><option value="all">Todos</option><option value="day">Dia selecionado</option><option value="week">Esta semana</option><option value="month">Este mês</option></select></label><label>Data de referência<input id="agendaDate" type="date"></label><label>Estado<select id="agendaStatus"><option value="active">Agendadas e realizadas</option><option value="scheduled">Agendadas</option><option value="completed">Realizadas</option><option value="cancelled">Canceladas</option><option value="all">Todos os estados</option></select></label></div>
+        <div id="appointmentList" class="session-list"></div>
+      </section>
+      <section id="tab-clients" class="tab-panel">
+        <div class="section-head"><div><h2>Os meus clientes</h2><p class="muted">Arquivo individual deste terapeuta.</p></div></div>
+        <input id="searchClients" class="search" type="search" placeholder="Pesquisar por nome...">
+        <div id="clientList" class="client-list"></div>
+        <p id="emptyClients" class="muted empty">Ainda não existem clientes neste arquivo.</p>
+      </section>
+
+      <section id="tab-recovery" class="tab-panel" hidden>
+        <h2>Recuperação de registos</h2>
+        <p class="muted">Os registos movidos para aqui continuam encriptados no arquivo. Restaura-os ou elimina-os definitivamente apenas depois de confirmar uma cópia de segurança.</p>
+        <div id="recoveryList" class="session-list"></div>
+      </section>
+      <section id="tab-history" class="tab-panel" hidden>
+        <h2>Histórico de operações</h2>
+        <p class="muted">Registo local das operações principais deste arquivo. Limitado às 300 operações mais recentes.</p>
+        <div id="auditList" class="session-list"></div>
+      </section>
+
+      <section id="tab-new" class="tab-panel" hidden>
+        <h2>Registar novo cliente</h2>
+        <form id="clientForm" class="stack">
+          <div id="clientFields" class="form-grid"></div>
+          <div class="form-actions"><button class="primary" type="submit">Guardar cliente</button><button id="cancelNewClient" class="ghost" type="button">Voltar aos clientes</button></div>
+        </form>
+      </section>
+
+      <section id="clientDetail" class="detail" hidden>
+        <button id="backToClients" class="back" type="button">← Voltar aos clientes</button>
+        <div class="detail-head">
+          <div><p class="eyebrow" id="detailNumber"></p><h2 id="detailName"></h2><p id="detailContact" class="muted"></p></div>
+          <div class="actions"><button id="editClientBtn" class="secondary" type="button">Editar dados</button><button id="deleteClientBtn" class="danger" type="button">Eliminar cliente</button></div>
+        </div>
+        <div id="clientEditWrap" hidden>
+          <form id="editClientForm" class="stack">
+            <div id="editClientFields" class="form-grid"></div>
+            <div class="form-actions"><button class="primary" type="submit">Guardar alterações</button><button id="cancelEditClient" class="ghost" type="button">Cancelar</button></div>
+          </form>
+        </div>
+        <div id="sessionHeader" class="session-header"><h3>Sessões</h3><button id="newSessionBtn" class="primary" type="button">＋ Nova sessão</button></div>
+        <form id="sessionForm" class="stack session-form" hidden>
+          <h3 id="sessionFormTitle">Nova sessão</h3>
+          <div id="sessionFields" class="form-grid"></div>
+          <div class="form-actions"><button class="primary" type="submit">Guardar sessão</button><button id="cancelSession" class="ghost" type="button">Voltar à ficha do cliente</button></div>
+        </form>
+        <div id="sessionList" class="session-list"></div>
+      </section>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+
+  <footer><span>Bizitza Núcleo do Ser</span><span>Guia Terapêutica · Versão 1.7</span></footer>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch((error) => console.error("Falha ao registar funcionamento offline:", error));
+      });
+    }
+  </script>
+</body>
+</html>

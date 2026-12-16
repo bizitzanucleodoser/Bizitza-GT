@@ -1,0 +1,24 @@
+BIZITZA GT — GUIA TERAPÊUTICA
+VERSÃO 1.7 — ORGANIZAÇÃO DIÁRIA
+
+Esta versão mantém a identidade visual e as funcionalidades da v1.6.3 e melhora o Painel diário: apresenta contadores independentes de agendamentos agendados, realizados e cancelados para o dia atual; mostra todos os agendamentos do dia com o respetivo estado; permite abrir diretamente a ficha do cliente a partir de cada agendamento; e mantém uma lista separada dos próximos agendamentos ainda agendados.
+
+Mantém-se:
+- Base de dados local bizitza_gt_local_v1_1.
+- Identificadores t1, t2 e t3 e palavras-passe existentes.
+- Arquivos locais encriptados por terapeuta.
+- Correções de mudança de terapeuta da v1.6.1.
+- Confirmação de gravação de agendamentos da v1.6.2.
+- Logótipo completo Bizitza no topo da aplicação.
+- Confirmação de gravação de agendamentos da v1.6.2.
+- Sem Supabase, sincronização ou armazenamento na nuvem.
+
+INSTALAÇÃO DE TESTE:
+1. Extrai esta pasta sem substituir as versões anteriores.
+2. Abre index.html com Live Server em localhost.
+3. Entra com as palavras-passe atuais.
+4. Confirma que o logótipo completo aparece no topo e que a aplicação continua a abrir normalmente.
+
+O Painel diário conta separadamente os estados dos agendamentos; marcar um agendamento como realizado não cria uma sessão terapêutica. A sessão clínica continua a ser registada separadamente na ficha do cliente.
+
+Continua a ser uma versão de testes. Utilizar apenas dados fictícios até concluir os testes técnicos, de segurança e de conformidade.
